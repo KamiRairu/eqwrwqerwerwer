@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #dfe6e9 50%, #a29bfe 75%, #fd79a8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: #663c32;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #d63031;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #a29bfe;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, #fd79a8, #a29bfe, #fab1a0);
+            box-shadow: 0 0 10px rgba(253, 121, 168, 0.3);
+        }
+
+        .timeline-item {
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(5) { animation-delay: 1s; }
+
+        .timeline-item:nth-child(odd) .content {
+            margin-left: 0;
+            margin-right: auto;
+            width: 45%;
+        }
+
+        .timeline-item:nth-child(even) .content {
+            margin-left: auto;
+            margin-right: 0;
+            width: 45%;
+        }
+
+        .timeline-item::before {
+            content: '♥';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%) scale(0);
+            font-size: 24px;
+            color: #fd79a8;
+            z-index: 2;
+            animation: beatHeart 0.6s ease-out 1s forwards;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            text-align: left;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #fd79a8, #a29bfe);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .content:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(253, 121, 168, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .content h2 {
+            color: #d63031;
+            margin-bottom: 8px;
+            font-size: 1.6em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .content .date {
+            color: #a29bfe;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .content p {
+            color: #663c32;
+            line-height: 1.8;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .media-container {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .media-item:hover {
+            transform: scale(1.05);
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            max-height: 250px;
+        }
+
+        .media-item .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(220, 53, 69, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .media-item:hover .remove-btn {
+            opacity: 1;
+        }
+
+        .media-item .remove-btn:hover {
+            background: rgba(220, 53, 69, 1);
+        }
+
+        .upload-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #fd79a8, #a29bfe);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(253, 121, 168, 0.3);
+        }
+
+        .upload-btn:active {
+            transform: translateY(0);
+        }
+
+        .media-count {
+            font-size: 0.85em;
+            color: #a29bfe;
+            font-weight: 500;
+        }
+
+        .video-hero {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(253, 121, 168, 0.2);
+        }
+
+        .video-hero video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .inline-image {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .inline-image img {
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            display: block;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes beatHeart {
+            0% { transform: translateX(-50%) scale(0); }
+            50% { transform: translateX(-50%) scale(1.3); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        .timeline-item.scroll-animate {
+            animation: fadeInUp 0.8s ease-out forwards !important;
+        }
+
+        .timeline-item.scroll-animate .content {
+            animation: slideInContent 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInContent {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            body {
+                padding: 30px 15px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+                margin-bottom: 10px;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-item::before {
+                left: 15px;
+                font-size: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .content,
+            .timeline-item:nth-child(even) .content {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                text-align: left;
+                margin-left: 50px;
+            }
+
+            .timeline-item {
+                margin-bottom: 45px;
+            }
+
+            .content {
+                padding: 20px 18px;
+            }
+
+            .content h2 {
+                font-size: 1.3em;
+            }
+
+            .content p {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💕 Our Love Story 💕</h1>
+            <p>A journey of love and memories together</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="content">
+                    <h2>How We Met</h2>
+                    <div class="date">The Beginning</div>
+                    <div class="video-hero">
+                        <video autoplay muted loop>
+                            <source src="first.mp4" type="video/mp4">
+                            Your browser doesn't support video playback.
+                        </video>
+                    </div>
+                    <p>Back when kakapasok ko pa lang sa Sentinels Arc, in‑ask ako na sumali sa arena tournament kasama yung mga members. Doon kita unang napansin.</p>
+
+                    <p>Newbie ka pa nun. At first, honestly, hindi ko masyadong pinansin  akala ko pa nga high school ka, kaya medyo nag‑distance ako.</p>
+
+                    <p>Pero lahat nagbago nung bigla kang pumasok sa Discord comms at casually mong sinabi, “spy ka spy.” Na‑caught off guard talaga ako. Halos hindi pa tayo magkakilala, pero ang confident at comfortable mo na agad; nakatulala lang ako at sobrang flabbergasted.</p>
+
+                    <p>After a few days, naiisip ko pa rin yung moment na 'yon habang nasa portal ako. Bigla akong nag‑lakas‑loob at nag‑message sa'yo ng simple lang: “Ano gawa mo?”</p>
+
+                    <p>Nag‑reply ka (hindi ko na maalala exactly kung ano sinabi mo), pero somehow, that moment really stuck with me. Doon ko na‑realize na gusto kitang makilala pa.</p>
+
+                    <p>That was when I decided to shoot my shot… and start talking to you. 💙</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="content">
+                    <h2>First Convo</h2>
+                    <div class="date">Getting Closer</div>
+                    <div class="inline-image">
+                        <img src="Second.png" alt="Conversation screenshot">
+                    </div>
+                    <p>Honestly, I felt awkward back then. Hindi ako sanay makipag-chat, lalo na pag tungkol sa sarili ko madalas hindi ko alam kung ano ang sasabihin.</p>
+                    <p>Nag-usap tayo tungkol sa kung anu-ano walang masyadong deep, walang complicated stuff, pero masaya.</p>
+
+                    <p>And for the first time in a while, na‑realize ko na genuine pala yung saya ko sa moment na 'yon. 💙</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="content">
+                    <h2>Arguments</h2>
+                    <div class="date">Learning & Growing</div>
+                    <p>We argued a lot of times. Hindi ko na mabilang arguments tungkol sa personalities, sa ibang people, sa game, at kung anu‑ano pa.</p>
+
+                    <p>Pero lagi nating hinahanap yung ways para mag‑reconcile. Hindi madali, pero look at us now 8 months plus of knowing each other, and almost 5 months of dating. 💙</p>
+
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="content">
+                    <h2>Best Moments</h2>
+                    <div class="date">Treasured Memories</div>
+                    <div class="inline-image">
+                        <img src="third.jpeg" alt="Best moments">
+                    </div>
+                    <p>For me, the best of the best moments was during the time I went to Gen San. At first, I was scared because it was my first time traveling far, and also my first time going alone. I was scared and excited at the same time. The journey was so long, daming bus stops, and I didn’t know what to do. Parang feeling ko maiiwan ako sa bus, and nabalaka rin kung anong gagawin ko pag kailangan ko mangihi. Hahaha. It was very fun and exciting.</p>
+
+                    <p>When I reached Gen San, I was a bit nervous what if she doesn’t show up? What if I look bad and she doesn’t like me? And then, there she came, wearing her red dress and skirt, walking very shyly. Parang nawala kaba ko nung nakita ko siya naka yoko and walking backwards.</p>
+
+                    <p>That time, I acted strong para confident akong dating at gumawa ng magandang impression. I was so captivated ang ganda niya sobra. I even questioned myself, why is she my jowa?</p>
+
+                    <p>We spent time together, happy doing all kinds of things. Syempre, nag-away din tayo at nag-reconcile. Fast forward sa mall, looking back, it’s kind of funny nasuko ka mura tag nag shot og movie sa dalan, pati driver sa sikad nadamay! Hahaha.</p>
+
+                    <p>Ako, tamang lambing sa baby na 'yan… Ghe pa-hilak pako nimo sa daplin sa dagat. We ate, we did a midnight walk nga I wished the time could last longer. We did a lot of things until it was time for me to go. We said goodbye, and I still remember the goodbye kiss we shared.</p>
+
+                    <p>When I went to the terminal, thinking of going home, medyo depressing pero sobrang happy. I kinda felt what it’s like to be a husband who works far away and goes home only once in a while longing and missing home.</p>
+
+                    <p>That day, for me, was truly the best moment we’ve ever had. 💙</p>
+
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="content">
+                    <h2>Future Plans</h2>
+                    <div class="date">Forever & Beyond</div>
+                    <p>Looking ahead, I can’t wait for all the things we’re gonna do together. Gusto ko na makasama ka mag travel, explore places, kahit simple lang basta kasama ka.</p>
+
+                    <p>Gusto ko rin na mag-build tayo ng more memories kahit malayo tayo for now. More video calls, late-night chats, game sessions… kahit ganun lang, happy na ako basta with you.</p>
+
+                    <p>Isa pa, I hope na someday, we can finally be together without thinking about distance. I want to experience everyday moments with you walking sa mall, cooking together, laughing over silly things, and just chilling na walang worry.</p>
+
+                    <p>More than anything, I want us to grow together, learn from each other, and keep supporting each other kahit may challenges. Sa future ko, gusto ko ikaw ang kasama ko sa lahat sa saya, sa stress, sa achievements… lahat.</p>
+
+                    <p>I’m excited for every moment with you, and I promise, no matter what, I’ll always try my best para happy ka.</p>
+
+                    <p>I love you 💙</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Media storage and handlers
+        const mediaStorage = {};
+
+        // Initialize media handlers for all 5 timeline items
+        for (let i = 1; i <= 5; i++) {
+            mediaStorage[i] = [];
+            const fileInput = document.getElementById(`file-input-${i}`);
+            
+            fileInput.addEventListener('change', (e) => {
+                handleFileSelect(e, i);
+            });
+        }
+
+        function handleFileSelect(event, sectionId) {
+            const files = Array.from(event.target.files);
+            
+            files.forEach((file) => {
+                if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+                    alert('Please select only image or video files');
+                    return;
+                }
+
+                const reader = new FileReader();
+                
+                reader.onload = (e) => {
+                    const mediaData = {
+                        type: file.type.startsWith('image/') ? 'image' : 'video',
+                        src: e.target.result,
+                        name: file.name
+                    };
+
+                    mediaStorage[sectionId].push(mediaData);
+                    renderMediaGallery(sectionId);
+                    updateMediaCount(sectionId);
+                    
+                    // Save to localStorage for persistence
+                    localStorage.setItem(`timeline-media-${sectionId}`, JSON.stringify(mediaStorage[sectionId]));
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            // Reset file input
+            event.target.value = '';
+        }
+
+        function renderMediaGallery(sectionId) {
+            const gallery = document.getElementById(`gallery-${sectionId}`);
+            gallery.innerHTML = '';
+
+            mediaStorage[sectionId].forEach((media, index) => {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                
+                if (media.type === 'image') {
+                    mediaItem.innerHTML = `
+                        <img src="${media.src}" alt="Memory ${index + 1}">
+                        <button class="remove-btn" onclick="removeMedia(${sectionId}, ${index})" title="Remove">×</button>
+                    `;
+                } else {
+                    mediaItem.innerHTML = `
+                        <video controls>
+                            <source src="${media.src}" type="video/mp4">
+                            Your browser doesn't support video playback.
+                        </video>
+                        <button class="remove-btn" onclick="removeMedia(${sectionId}, ${index})" title="Remove">×</button>
+                    `;
+                }
+
+                gallery.appendChild(mediaItem);
+            });
+        }
+
+        function removeMedia(sectionId, index) {
+            mediaStorage[sectionId].splice(index, 1);
+            renderMediaGallery(sectionId);
+            updateMediaCount(sectionId);
+            localStorage.setItem(`timeline-media-${sectionId}`, JSON.stringify(mediaStorage[sectionId]));
+        }
+
+        function updateMediaCount(sectionId) {
+            const count = mediaStorage[sectionId].length;
+            const countElement = document.getElementById(`count-${sectionId}`);
+            if (count > 0) {
+                countElement.textContent = `${count} ${count === 1 ? 'file' : 'files'}`;
+            } else {
+                countElement.textContent = '';
+            }
+        }
+
+        // Load media from localStorage on page load (with a default image for First Convo)
+        function loadStoredMedia() {
+            for (let i = 1; i <= 5; i++) {
+                const stored = localStorage.getItem(`timeline-media-${i}`);
+
+                if (stored) {
+                    try {
+                        mediaStorage[i] = JSON.parse(stored);
+                    } catch (e) {
+                        console.error('Error loading media:', e);
+                        mediaStorage[i] = mediaStorage[i] || [];
+                    }
+                } else {
+                    // If there's no stored media, add a default image to section 2 (First Convo)
+                    if (i === 2) {
+                        mediaStorage[2].push({ type: 'image', src: 'Second.png', name: 'Second.png' });
+                    }
+                }
+
+                // Render whatever is currently in mediaStorage for this section
+                renderMediaGallery(i);
+                updateMediaCount(i);
+            }
+        }
+
+        // Scroll-based fade-in animations using Intersection Observer
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scroll-animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all timeline items
+        document.querySelectorAll('.timeline-item').forEach((item) => {
+            item.style.animation = 'none';
+            item.style.opacity = '1';
+            observer.observe(item);
+        });
+
+        // Smooth scroll enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Load stored media when page loads
+        document.addEventListener('DOMContentLoaded', loadStoredMedia);
+    </script>
+</body>
+</html>

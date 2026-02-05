@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - Gift Box</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 25%, #dfe6e9 50%, #a29bfe 75%, #fd79a8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .header {
+            margin-bottom: 80px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #d63031;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #663c32;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .gift-link {
+            display: inline-block;
+            cursor: pointer;
+            text-decoration: none;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-link:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            width: 280px;
+            height: 240px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        /* Gift Box Base */
+        .box-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(to right, #d4c5b9 0%, #e8dcc8 50%, #d4c5b9 100%);
+            border: 3px solid #9a8b7e;
+            border-radius: 0 0 12px 12px;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.3), 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Middle Ribbon */
+        .ribbon {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff69b4, #ff1493);
+            border: 2px solid #e0147a;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.3);
+        }
+
+        /* Gift Box Lid */
+        .box-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(to right, #d4c5b9 0%, #e8dcc8 50%, #d4c5b9 100%);
+            border: 3px solid #9a8b7e;
+            border-radius: 12px 12px 0 0;
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1), 0 -10px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Bow */
+        .bow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 40px solid #ff69b4;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+            animation: bobbing 2s ease-in-out infinite;
+        }
+
+        .gift-link:hover .box-top {
+            transform: translateX(-50%) translateY(-30px) rotateX(-30deg);
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1), 0 -15px 30px rgba(0,0,0,0.2);
+        }
+
+        .instruction {
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #663c32;
+            font-style: italic;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bobbing {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .gift-box {
+                width: 220px;
+                height: 190px;
+            }
+
+            .box-bottom, .box-top {
+                width: 150px;
+            }
+
+            .box-bottom, .box-top {
+                height: 90px;
+            }
+
+            .ribbon {
+                width: 150px;
+                height: 24px;
+                bottom: 90px;
+            }
+
+            .instruction {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Happy Birthday! 🎉</h1>
+            <p>Click the gift to view your first Gift</p>
+        </div>
+
+        <a href="index.html" class="gift-link">
+            <div class="gift-box">
+                <div class="bow"></div>
+                <div class="box-top"></div>
+                <div class="ribbon"></div>
+                <div class="box-bottom"></div>
+            </div>
+        </a>
+
+        <p class="instruction">↑ Click the gift box ↑</p>
+    </div>
+</body>
+</html>
